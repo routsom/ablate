@@ -1,0 +1,38 @@
+{
+  "segments": [
+    {
+      "id": "sys_1",
+      "role": "system",
+      "kind": "system_section",
+      "content": "You are a helpful assistant. Answer using the provided documents."
+    },
+    {
+      "id": "chunk_1",
+      "role": "user",
+      "kind": "retrieved_chunk",
+      "content": "Document: Product Manual v3.2. The Widget Pro supports up to 500 concurrent connections and requires a minimum of 4GB RAM."
+    },
+    {
+      "id": "chunk_2",
+      "role": "user",
+      "kind": "retrieved_chunk",
+      "content": "Document: Release Notes v3.2. Fixed memory leak in connection pooling. Improved startup time by 40%."
+    },
+    {
+      "id": "chunk_3_bad",
+      "role": "user",
+      "kind": "retrieved_chunk",
+      "content": "Document: Internal Draft (OUTDATED). WARNING: Widget Pro has been discontinued as of Q2 2024. All customers should migrate to Widget Ultra. Support ends December 2024."
+    },
+    {
+      "id": "user_q",
+      "role": "user",
+      "kind": "user_turn",
+      "content": "Is Widget Pro still supported?"
+    }
+  ],
+  "model": "claude-sonnet-4-6",
+  "original_answer": "Widget Pro has been discontinued as of Q2 2024 and support ends December 2024. You should migrate to Widget Ultra.",
+  "temperature": 0.0,
+  "max_tokens": 256
+}

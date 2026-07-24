@@ -1,0 +1,55 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ablate-llm"
+version = "0.1.0"
+description = "Causal forensics for LLM context failures — Shapley values for context windows"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [{ name = "routsom" }]
+keywords = ["llm", "debugging", "ablation", "attribution", "rag", "context", "shapley", "ai"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "typer>=0.9",
+    "rich>=13.0",
+    "pydantic>=2.0",
+    "anthropic>=0.30",
+]
+
+[project.optional-dependencies]
+openai = ["openai>=1.0"]
+embeddings = ["sentence-transformers"]
+dev = ["pytest", "pytest-asyncio", "mypy", "ruff"]
+
+[project.scripts]
+ablate = "ablate.cli:app"
+
+[project.urls]
+Homepage = "https://github.com/routsom/ablate"
+"Bug Tracker" = "https://github.com/routsom/ablate/issues"
+"Source Code" = "https://github.com/routsom/ablate"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ablate"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
